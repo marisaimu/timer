@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイマーアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツにスキップ</a>
+    <div class="container">
+        <header>
+            <h1>タイマーアプリ</h1>
+        </header>
+
+        <main class="timer-app" id="main-content">
+            <!-- 時間表示エリア -->
+            <div class="time-display" id="timeDisplay" role="timer" aria-live="polite" aria-label="残り時間">
+                00:00:00
+            </div>
+
+            <!-- 状態表示 -->
+            <div class="status-display" id="statusDisplay" role="status" aria-live="polite" aria-label="タイマーの状態">
+                停止
+            </div>
+
+            <!-- 時間入力フィールド -->
+            <div class="time-input-section">
+                <h2 id="time-setting-heading">時間設定</h2>
+                <div class="time-inputs" role="group" aria-labelledby="time-setting-heading">
+                    <div class="input-group">
+                        <label for="hoursInput">時</label>
+                        <input type="number" id="hoursInput" min="0" max="23" value="0" aria-describedby="hours-help"
+                            autocomplete="off">
+                        <div id="hours-help" class="sr-only">0から23の範囲で入力してください</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="minutesInput">分</label>
+                        <input type="number" id="minutesInput" min="0" max="59" value="0"
+                            aria-describedby="minutes-help" autocomplete="off">
+                        <div id="minutes-help" class="sr-only">0から59の範囲で入力してください</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="secondsInput">秒</label>
+                        <input type="number" id="secondsInput" min="0" max="59" value="0"
+                            aria-describedby="seconds-help" autocomplete="off">
+                        <div id="seconds-help" class="sr-only">0から59の範囲で入力してください</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- クイックタイマーボタン -->
+            <div class="quick-timer-section">
+                <h2 id="quick-setting-heading">クイック設定</h2>
+                <div class="quick-buttons" role="group" aria-labelledby="quick-setting-heading">
+                    <button id="quick3MinButton" class="quick-btn" aria-describedby="quick3-help">3分</button>
+                    <div id="quick3-help" class="sr-only">3分タイマーを素早く設定します</div>
+                    <button id="quick5MinButton" class="quick-btn" aria-describedby="quick5-help">5分</button>
+                    <div id="quick5-help" class="sr-only">5分タイマーを素早く設定します</div>
+                    <button id="quickTestButton" class="quick-btn test-btn"
+                        aria-describedby="quickTest-help">3秒テスト</button>
+                    <div id="quickTest-help" class="sr-only">テスト用の3秒タイマーを設定します</div>
+                    <button id="testAudioButton" class="quick-btn audio-test-btn" aria-describedby="audioTest-help">🔊
+                        音声テスト</button>
+                    <div id="audioTest-help" class="sr-only">音声アラート機能をテストします</div>
+                    <button id="downloadAudioButton" class="quick-btn download-btn" aria-describedby="downloadAudio-help">📥
+                        音声ファイル</button>
+                    <div id="downloadAudio-help" class="sr-only">アラーム音声ファイルをダウンロードします</div>
+                </div>
+            </div>
+
+            <!-- 制御ボタン -->
+            <div class="control-buttons" role="group" aria-label="タイマー制御">
+                <button id="startButton" class="btn btn-primary" aria-describedby="start-help">開始</button>
+                <div id="start-help" class="sr-only">設定した時間でタイマーを開始します</div>
+                <button id="pauseButton" class="btn btn-secondary" disabled aria-describedby="pause-help">一時停止</button>
+                <div id="pause-help" class="sr-only">動作中のタイマーを一時停止します</div>
+                <button id="resumeButton" class="btn btn-secondary" disabled aria-describedby="resume-help">再開</button>
+                <div id="resume-help" class="sr-only">一時停止中のタイマーを再開します</div>
+                <button id="resetButton" class="btn btn-danger" disabled aria-describedby="reset-help">リセット</button>
+                <div id="reset-help" class="sr-only">タイマーを停止して初期状態に戻します</div>
+            </div>
+
+            <!-- エラーメッセージ表示エリア -->
+            <div class="error-message" id="errorMessage" role="alert" aria-live="assertive"></div>
+
+            <!-- スクリーンリーダー用のライブリージョン -->
+            <div id="screenReaderAnnouncer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="test.js"></script>
+
+    <!-- テスト実行パネル（開発用） -->
+    <div id="testPanel" class="test-panel" style="display: none;">
+        <div class="test-panel-content">
+            <h3>🧪 テスト実行パネル</h3>
+            <div class="test-buttons">
+                <button onclick="runAllTests()" class="test-btn">全テスト実行</button>
+                <button onclick="runTimerTests()" class="test-btn">Timer テスト</button>
+                <button onclick="runUITests()" class="test-btn">UI テスト</button>
+                <button onclick="runNotificationTests()" class="test-btn">通知 テスト</button>
+                <button onclick="runIntegrationTests()" class="test-btn">統合 テスト</button>
+            </div>
+            <button onclick="toggleTestPanel()" class="test-btn close-btn">閉じる</button>
+        </div>
+    </div>
+
+    <!-- ヘルプボタン -->
+    <button id="showKeyboardHelp" class="help-btn" title="キーボードショートカットを表示 (F1)"
+        aria-label="キーボードショートカットヘルプを表示">❓</button>
+
+    <!-- テストパネル表示ボタン -->
+    <button id="showTestPanel" onclick="toggleTestPanel()" class="show-test-btn" title="テストパネルを表示">🧪</button>
+
+    <script>
+        function toggleTestPanel() {
+            const panel = document.getElementById('testPanel');
+            const showBtn = document.getElementById('showTestPanel');
+            if (panel.style.display === 'none') {
+                panel.style.display = 'flex';
+                showBtn.style.display = 'none';
+            } else {
+                panel.style.display = 'none';
+                showBtn.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+
+</html>
